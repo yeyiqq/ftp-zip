@@ -1,0 +1,17 @@
+[Unit]
+Description=部署API服务
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/deploy-api
+ExecStart=/usr/bin/python3 /opt/deploy-api/app.py
+Restart=always
+RestartSec=10
+Environment=DEPLOY_DIR=/opt/deploy
+Environment=MAX_FILE_SIZE=1000
+Environment=LOG_DIR=/var/log
+
+[Install]
+WantedBy=multi-user.target
